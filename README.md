@@ -37,7 +37,8 @@ The other results of the paper are listed, with its numbering, in `SemialgMoment
 
 ## Paper
 
-The LaTeX source of the paper is in `paper/`. Its Appendix A describes the formalisation, says what
+The paper is the Hexagon preprint [hexagon:2612.06468](https://hexagonmath.org/2612.06468). Its
+LaTeX source is in `paper/`. Its Appendix A describes the formalisation, says what
 is not formalised, and lists the places where the formal proof differs. The paper builds on
 
 > J. F. Rudge, *Polynomials with vanishing moments on the unit cube*, Hexagon preprint
