@@ -52,9 +52,14 @@ sources:
     id: "https://hexagonmath.org/2612.02783"
     type: "preprint"
     location: "Sections 2 to 11"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
-      The companion paper, cited as "cube paper". Its formalisation
+      The companion paper, cited as "cube paper". The proof of the principal-parts theorem (Theorem 1.4)
+      extends its cube deformation method from polynomials on the unit cube to semialgebraic data: the
+      data are first reduced to cubes on which they are analytic up to the boundary, and the deformation
+      is then carried out in a smooth affine variety étale over C^n instead of in C^n. The Laurent
+      coefficients of the resulting Mellin integrals are periods by its Theorem 6.5, which is used over
+      any real closed field k of real numbers. Its formalisation
       (https://github.com/johnrudge/cube_moments) is copied in Problem26/ and OAI/, see VENDORED.md.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
