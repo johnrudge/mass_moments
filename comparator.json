@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MassMoments.mass_theorem",
+    "MassMoments.moments_ne_zero_of_algebraic_mass",
+    "MassMoments.principal_parts",
+    "MassMoments.mass_theorem_sharp",
+    "MassMoments.algebraic_generating_function",
+    "MassMoments.catalan_not_moments",
+    "MassMoments.growth_dichotomy",
+    "MassMoments.polynomial_moments"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

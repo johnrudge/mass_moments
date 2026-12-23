@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "Semialgebraic functions with vanishing moments and the number pi"
+  description: >-
+    A Lean 4 / Mathlib proof of the mass theorem for semialgebraic functions and of its consequences.
+    Let mu be a complex measure given by integrable semialgebraic densities and f a complex
+    semialgebraic function, with coefficients in a real closed field k of real numbers. If the
+    integrals of f^m against mu vanish for all large m, then the mass of the set where f is not zero is
+    pi times a period over k, and every such number occurs. Since 1/pi is not a Kontsevich-Zagier
+    period, a non-zero algebraic mass excludes vanishing moments of data over the real algebraic
+    numbers. The repository also proves the version for rational Cauchy transforms (principal parts),
+    that algebraic moments with an algebraic generating function are finite exponential sums (so the
+    Catalan numbers are not moments of such data), a dichotomy for the growth of the moments, and
+    statements on polynomials with arbitrary complex coefficients on cubes. That 1/pi is not a period
+    is proved in a vendored, trimmed copy of the OpenAI mathematics library's transcendence
+    development.
+  authors:
+    - name: "John F. Rudge"
+      orcid: "https://orcid.org/0000-0002-9399-7166"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "John F. Rudge"
+      orcid: "https://orcid.org/0000-0002-9399-7166"
+
+classification:
+  arxiv: ["math.AG", "math.NT", "math.CA"]
+  msc2020: ["14P10", "11J81", "44A60", "32C30", "68V20"]
+
+sources:
+  - title: "Semialgebraic functions with vanishing moments and the number pi"
+    authors:
+      - "John F. Rudge"
+    id: "https://github.com/johnrudge/mass_moments/tree/main/paper"
+    type: "preprint"
+    location: "Theorems 1.2, 1.4, 1.6, 1.8, 1.9, Corollaries 1.3, 1.7(i), Proposition 1.5"
+    relationship: "formalizes"
+    note: >-
+      By the author of this repository; the LaTeX source is in paper/. It gives the written proofs
+      that this repository formalizes, and its Appendix A describes the formalisation. Docstrings in
+      SemialgMoments/ that cite "paper" refer to its numbering.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Polynomials with vanishing moments on the unit cube"
+    authors:
+      - "John F. Rudge"
+    id: "https://hexagonmath.org/2612.02783"
+    type: "preprint"
+    location: "Sections 2 to 11"
+    relationship: "background"
+    note: >-
+      The companion paper, cited as "cube paper". Its formalisation
+      (https://github.com/johnrudge/cube_moments) is copied in Problem26/ and OAI/, see VENDORED.md.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "OpenAI mathematics repository (Lean library OAI), including 'Monodromy and algebraic relations among periods'"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean"
+    type: "formalization"
+    location: "lean/OAI/NumberTheory/Transcendence (KZ period ring; (2 pi i)^(-1) is not a KZ period)"
+    relationship: "background"
+    note: >-
+      A trimmed, modified subset is vendored in OAI/ under Apache-2.0 (see VENDORED.md and NOTICE).
+      It supplies the transcendence theorem, and the theory of semialgebraic sets.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/johnrudge/cube_moments"
+    relationship: "builds-on"
+    note: "The formalisation of the companion paper, copied here without change in Problem26/ and OAI/."
+  - id: "https://github.com/openai/math"
+    relationship: "builds-on"
+    note: "The theorem that 1/pi is not a period is proved in the OpenAI Lean library, vendored here."
+
+status:
+  scope: >-
+    The eight theorems of Challenge.lean are proved without additional hypotheses. Theorem 1.6 is
+    stated there for the real algebraic numbers, and Theorem 1.9 without the algebraicity of the growth
+    rate; the general forms are in SemialgMoments/. The other theorems, propositions and corollaries of
+    the paper are also proved and indexed in SemialgMoments/Paper.lean. One remark (the constant e after
+    Theorem 7.2) is proved under the hypothesis of the prime number theorem, and Remark 9.6 is not
+    formalized. The proof development contains no sorry and uses only the standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "MassMoments.mass_theorem"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MassMoments.moments_ne_zero_of_algebraic_mass"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MassMoments.principal_parts"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MassMoments.mass_theorem_sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MassMoments.algebraic_generating_function"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MassMoments.catalan_not_moments"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MassMoments.growth_dichotomy"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MassMoments.polynomial_moments"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5", "claude-opus-5-5", "claude-opus-5-6", "claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-generated under human direction: several Claude Code agents developed the mathematics, the
+        paper and the Lean code of SemialgMoments/.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "API-only agents; Lean builds on a 32-core Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The mathematics, the paper and the Lean code were developed with Claude agents with fairly limited
+    input from the author, and checked by Lean. The vendored OAI library was produced upstream by
+    OpenAI and is used as-is apart from the modifications listed in VENDORED.md.
+
+fidelity:
+  divergences: >-
+    None known. A subfield k of the real numbers is an IntermediateField Q R, and real closed is
+    Mathlib's class IsRealClosed. Semialgebraic sets are given by finite unions of finite intersections
+    of conditions P > 0 and P <= 0 with polynomials over k, and a function is semialgebraic if its graph
+    is. Integrals are Mathlib's Bochner integrals for Lebesgue measure on Fin n -> R.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The author's own check; there has been no independent review. The author has read the statements in Challenge.lean against what was written in the paper.
+    The proof development was not reviewed line by line; it is checked by the Lean kernel, with axioms limited to propext, Classical.choice and Quot.sound.
+
+alignment:
+  namespace: "MassMoments"
+  statements:
+    - source: "paper, Theorem 1.2"
+      lean: "MassMoments.mass_theorem"
+      module: "Solution"
+      status: "proved"
+      note: "Proved as SemialgMoments.K.thm_1_2."
+    - source: "paper, Corollary 1.3"
+      lean: "MassMoments.moments_ne_zero_of_algebraic_mass"
+      module: "Solution"
+      status: "proved"
+      note: "First statement of the corollary. Proved from SemialgMoments.K.cor_1_3."
+    - source: "paper, Theorem 1.4"
+      lean: "MassMoments.principal_parts"
+      module: "Solution"
+      status: "proved"
+      note: "Proved as SemialgMoments.K.thm_1_4."
+    - source: "paper, Proposition 1.5"
+      lean: "MassMoments.mass_theorem_sharp"
+      module: "Solution"
+      status: "proved"
+      note: "First statement. Proved as SemialgMoments.K.prop_1_5."
+    - source: "paper, Theorem 1.6"
+      lean: "MassMoments.algebraic_generating_function"
+      module: "Solution"
+      status: "proved"
+      note: "The case of the real algebraic numbers. Proved from SemialgMoments.K.thm_1_6_realAlg."
+    - source: "paper, Corollary 1.7(i)"
+      lean: "MassMoments.catalan_not_moments"
+      module: "Solution"
+      status: "proved"
+      note: "The Catalan numbers. Proved as SemialgMoments.MassExtra.cor_1_7_i_catalan."
+    - source: "paper, Theorem 1.8"
+      lean: "MassMoments.growth_dichotomy"
+      module: "Solution"
+      status: "proved"
+      note: "Proved as SemialgMoments.K.thm_1_8 and thm_1_8'."
+    - source: "paper, Theorem 1.9"
+      lean: "MassMoments.polynomial_moments"
+      module: "Solution"
+      status: "proved"
+      note: "Without the algebraicity of the growth rate in (iii). Proved from SemialgMoments.Main and SemialgMoments.MassExtra."
+
+acknowledgements: >-
+  Mathlib; the OpenAI mathematics repository (Apache-2.0), whose transcendence library is vendored
+  in OAI/; the Lean FRO and the Palomar registry tooling.

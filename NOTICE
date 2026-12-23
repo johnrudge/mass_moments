@@ -1,0 +1,15 @@
+Semialgebraic functions with vanishing moments and the number pi: formalization
+
+This repository contains, in OAI/, files derived from the OpenAI mathematics repository
+(https://github.com/openai/math, directory lean/OAI/, commit
+0a7d702ba75db81ba09de7600adeefcd637588c1), licensed under the Apache License, Version 2.0.
+Copyright for those files remains with their original authors.
+
+These files have been MODIFIED (Apache License 2.0, section 4(b)): a subset of modules was
+selected, unneeded declarations were removed, import lists were rewritten, and the code was
+adapted to Lean v4.35.0-rc2 / Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55; some files
+were re-proved for performance. See VENDORED.md for details.
+
+The directories OAI/ and Problem26/ are copied without change from
+https://github.com/johnrudge/cube_moments (Apache License, Version 2.0), commit
+9e5fae212e1e0c2dc6280e8a5addb56c0b70ffc4, by John F. Rudge.
