@@ -12,8 +12,10 @@ project:
     pi times a period over k, and every such number occurs. Since 1/pi is not a Kontsevich-Zagier
     period, a non-zero algebraic mass excludes vanishing moments of data over the real algebraic
     numbers. The repository also proves the version for rational Cauchy transforms (principal parts),
-    that algebraic moments with an algebraic generating function are finite exponential sums (so the
-    Catalan numbers are not moments of such data), a dichotomy for the growth of the moments, and
+    that if the moments of a semialgebraic pair over the real algebraic numbers are algebraic and have
+    an algebraic generating function, then they are finite exponential sums (so the Catalan numbers are
+    not the moments of any such pair), that the limsup of the m-th roots of the absolute values of the
+    moments lies in k and is zero only if the moments vanish for all large m, and
     statements on polynomials with arbitrary complex coefficients on cubes. That 1/pi is not a period
     is proved in a vendored, trimmed copy of the OpenAI mathematics library's transcendence
     development.
@@ -33,12 +35,13 @@ sources:
   - title: "Semialgebraic functions with vanishing moments and the number pi"
     authors:
       - "John F. Rudge"
-    id: "https://github.com/johnrudge/mass_moments/tree/main/paper"
+    id: "https://hexagonmath.org/2612.06468"
     type: "preprint"
     location: "Theorems 1.2, 1.4, 1.6, 1.8, 1.9, Corollaries 1.3, 1.7(i), Proposition 1.5"
     relationship: "formalizes"
     note: >-
-      By the author of this repository; the LaTeX source is in paper/. It gives the written proofs
+      By the author of this repository; the LaTeX source is in paper/
+      (https://github.com/johnrudge/mass_moments/tree/main/paper). It gives the written proofs
       that this repository formalizes, and its Appendix A describes the formalisation. Docstrings in
       SemialgMoments/ that cite "paper" refer to its numbering.
     license: "CC-BY-4.0"
@@ -81,7 +84,9 @@ status:
     The eight theorems of Challenge.lean are proved without additional hypotheses. Theorem 1.6 is
     stated there for the real algebraic numbers, and Theorem 1.9 without the algebraicity of the growth
     rate; the general forms are in SemialgMoments/. The other theorems, propositions and corollaries of
-    the paper are also proved and indexed in SemialgMoments/Paper.lean. One remark (the constant e after
+    Sections 1, 7, 9 and 10 of the paper are also proved, and are indexed in SemialgMoments/Paper.lean.
+    Some of the intermediate statements of Sections 3 to 6 are formalized only in a different form (see
+    Appendix A of the paper). One remark (the constant e after
     Theorem 7.2) is proved under the hypothesis of the prime number theorem, and Remark 9.6 is not
     formalized. The proof development contains no sorry and uses only the standard axioms.
   sorry_count: 0
@@ -150,7 +155,10 @@ automation:
 
 fidelity:
   divergences: >-
-    None known. A subfield k of the real numbers is an IntermediateField Q R, and real closed is
+    No known discrepancies, but some headline statements are special cases of those in the paper:
+    Corollary 1.3 and Proposition 1.5 (first statements only), Theorem 1.6 (real algebraic numbers
+    only), Corollary 1.7(i) (Catalan numbers only), and Theorem 1.9 (without the algebraicity of the
+    growth rate). Theorem 1.4 is stated for all complex a; the additional cases are trivial. A subfield k of the real numbers is an IntermediateField Q R, and real closed is
     Mathlib's class IsRealClosed. Semialgebraic sets are given by finite unions of finite intersections
     of conditions P > 0 and P <= 0 with polynomials over k, and a function is semialgebraic if its graph
     is. Integrals are Mathlib's Bochner integrals for Lebesgue measure on Fin n -> R.

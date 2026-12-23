@@ -25,12 +25,12 @@ For the real algebraic numbers, `1/π` is not a period, by a theorem which is al
 | theorem | paper | content |
 |---|---|---|
 | `mass_theorem` | 1.2 | the mass theorem |
-| `moments_ne_zero_of_algebraic_mass` | 1.3 | a non-zero algebraic mass excludes vanishing moments |
+| `moments_ne_zero_of_algebraic_mass` | 1.3 | over the real algebraic numbers, a non-zero algebraic mass of `{f ≠ 0}` excludes eventually vanishing moments |
 | `principal_parts` | 1.4 | principal parts of rational Cauchy transforms |
 | `mass_theorem_sharp` | 1.5 | every element of `π 𝒫_k` occurs |
-| `algebraic_generating_function` | 1.6 | algebraic moments with an algebraic generating function are finite exponential sums |
-| `catalan_not_moments` | 1.7 (i) | the Catalan numbers are not moments of algebraic data |
-| `growth_dichotomy` | 1.8 | the moments vanish eventually or grow exponentially at a positive rate, and the rate lies in `k` |
+| `algebraic_generating_function` | 1.6 | over the real algebraic numbers, algebraic moments with an algebraic generating function are finite exponential sums |
+| `catalan_not_moments` | 1.7 (i) | the Catalan numbers are not the moments of any semialgebraic pair over the real algebraic numbers |
+| `growth_dichotomy` | 1.8 | `limsup \|M_m\|^(1/m)` lies in `k`, and it is `0` only if the moments vanish for all large `m` (a positive value below 1 means exponential decay) |
 | `polynomial_moments` | 1.9 | polynomials with complex coefficients on cubes |
 
 The other results of the paper are listed, with its numbering, in `SemialgMoments/Paper.lean`.
