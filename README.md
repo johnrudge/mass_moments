@@ -56,6 +56,9 @@ paper in `paper/`, and "cube paper" is the preprint above.
   `lake comparator` to check that they are identical and that only the three standard axioms are used.
 * Everything else is proof, which Lean's kernel and Palomar's independent kernels check.
 
+The formalisation is registered with Palomar as
+[PALOMAR-2026-12-24-000069](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000069).
+
 ## Structure
 
 | path | content |
